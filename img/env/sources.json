@@ -1,0 +1,113 @@
+{
+ "note": "Downloaded by tools/envshot.py from api.polyhaven.com for the materials-panel environment photographs (img/env/env-*.webp). All Poly Haven assets are CC0 1.0 (public domain); credit is optional. The furniture models are the site's own (img/3d).",
+ "licence": "CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/)",
+ "assets": [
+  {
+   "id": "qwantani_afternoon_puresky",
+   "type": "hdri",
+   "files": "4k .hdr",
+   "url": "https://polyhaven.com/a/qwantani_afternoon_puresky",
+   "source": "https://api.polyhaven.com/files/qwantani_afternoon_puresky",
+   "authors": "Greg Zaal, Jarod Guest",
+   "licence": "CC0 1.0",
+   "used_in": [
+    "steel"
+   ],
+   "use": "sky, sun direction and chrome reflections"
+  },
+  {
+   "id": "kloofendal_misty_morning_puresky",
+   "type": "hdri",
+   "files": "2k .hdr",
+   "url": "https://polyhaven.com/a/kloofendal_misty_morning_puresky",
+   "source": "https://api.polyhaven.com/files/kloofendal_misty_morning_puresky",
+   "authors": "Greg Zaal",
+   "licence": "CC0 1.0",
+   "used_in": [
+    "silk"
+   ],
+   "use": "soft daylight outside the window"
+  },
+  {
+   "id": "qwantani_dusk_2_puresky",
+   "type": "hdri",
+   "files": "2k .hdr",
+   "url": "https://polyhaven.com/a/qwantani_dusk_2_puresky",
+   "source": "https://api.polyhaven.com/files/qwantani_dusk_2_puresky",
+   "authors": "Greg Zaal, Jarod Guest",
+   "licence": "CC0 1.0",
+   "used_in": [
+    "velvet"
+   ],
+   "use": "blue-hour sky through the window"
+  },
+  {
+   "id": "marble_01",
+   "type": "texture",
+   "files": "4k jpg: diff, nor_gl, rough",
+   "url": "https://polyhaven.com/a/marble_01",
+   "source": "https://api.polyhaven.com/files/marble_01",
+   "authors": "Rob Tuytel",
+   "licence": "CC0 1.0",
+   "used_in": [
+    "steel",
+    "velvet"
+   ],
+   "use": "limestone/travertine slabs (terrace, ledge, coping); dark stone floor"
+  },
+  {
+   "id": "white_plaster_02",
+   "type": "texture",
+   "files": "2k jpg: diff, nor_gl, rough",
+   "url": "https://polyhaven.com/a/white_plaster_02",
+   "source": "https://api.polyhaven.com/files/white_plaster_02",
+   "authors": "Rob Tuytel",
+   "licence": "CC0 1.0",
+   "used_in": [
+    "steel"
+   ],
+   "use": "limewashed courtyard walls"
+  },
+  {
+   "id": "plaster_grey_04",
+   "type": "texture",
+   "files": "2k jpg: diff, nor_gl, rough",
+   "url": "https://polyhaven.com/a/plaster_grey_04",
+   "source": "https://api.polyhaven.com/files/plaster_grey_04",
+   "authors": "Rob Tuytel",
+   "licence": "CC0 1.0",
+   "used_in": [
+    "silk",
+    "velvet"
+   ],
+   "use": "limewash / grey-lilac plaster walls"
+  },
+  {
+   "id": "oak_wood_planks",
+   "type": "texture",
+   "files": "4k jpg: diff, nor_gl, rough",
+   "url": "https://polyhaven.com/a/oak_wood_planks",
+   "source": "https://api.polyhaven.com/files/oak_wood_planks",
+   "authors": "Dimitrios Savva",
+   "licence": "CC0 1.0",
+   "used_in": [
+    "silk"
+   ],
+   "use": "bleached oak floor"
+  },
+  {
+   "id": "island_tree_02",
+   "type": "model",
+   "files": "1k glTF",
+   "url": "https://polyhaven.com/a/island_tree_02",
+   "source": "https://api.polyhaven.com/files/island_tree_02",
+   "authors": "Rob Tuytel, Rico Cilliers",
+   "licence": "CC0 1.0",
+   "used_in": [
+    "steel",
+    "velvet"
+   ],
+   "use": "unseen tree for leaf shadows (steel); silhouette outside the window (velvet)"
+  }
+ ]
+}

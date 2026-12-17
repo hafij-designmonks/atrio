@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>ATRIO · Objects for the slow hours</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ATRIO makes chairs, sofas and light in polished steel and silk, by hand in Como.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400..700&display=block">
+<link rel="stylesheet" href="css/site.css?v=49">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div id="spacer"></div>
+<!-- one fixed 1440 x 900 stage, scaled to the window; every section is a scene on it, driven by the scroll -->
+<div class="stage" id="stage">
+  <div id="bg" class="full"></div>
+  <nav id="nav" class="nv">
+    <div class="l"><a class="hov" href="#foot"><span class="mn"><i></i><i></i></span>MENU</a><a class="hov" href="#live">SHOP</a><a class="hov" href="#rooms">ROOMS</a></div>
+    <a class="c hov" href="#top"><span class="lm"></span><span class="lt">ATRIO</span></a>
+    <div class="r"><a class="hov" href="#visit">VISIT THE HOUSE</a><a class="hov" href="#archive">SEARCH</a><a class="bag hov" href="#bag">BAG <b id="bagN">0</b></a></div>
+  </nav>
+  <div id="film1" class="full film"></div><div id="film2" class="full film"></div>
+  <div id="grain" class="full"></div>
+  <div id="load" class="full">
+    <div class="lw"><span class="lm"></span><span class="lt">ATRIO</span></div>
+    <div class="S lp" id="loadN">OPENING THE HOUSE · 000</div>
+  </div>
+</div>
+<div class="tag" id="tag" aria-hidden="true"><div class="tt"><div id="tagT"></div></div><span class="ul"></span><div class="ts"><div id="tagS"></div></div></div>
+<div id="cur"><i></i><b>‹</b><b>›</b></div>
+<script type="module" src="js/main.js?v=168"></script>
+</body></html>

@@ -1,0 +1,17 @@
+.DS_Store
+# working folders: backups, options, review captures, build tools
+_versions/
+_options/
+_candidates/
+review/
+tools/
+_stills.html
+_buttons.html
+w-tiles*.jpg
+# source 3D models the site does not load (the space field uses pre-rendered images of them; credits stay)
+img/3d/sf/*.glb
+img/3d/ph/*
+!img/3d/ph/coffee_table_round_01/
+!img/3d/ph/metal_stool_02/
+!img/3d/ph/brass_vase_01/
+!img/3d/ph/modern_arm_chair_01/

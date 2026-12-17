@@ -1,0 +1,273 @@
+/* ATRIO · Threshold. One fixed 1440 x 900 stage; OTTO's type system set in Marcellus (all caps, one weight). */
+:root{--s:1;--vx:0px;--vy:0px;--vw:1440px;--vh:900px;--lil:#A69DB8;--lild:#6D6581;--ink:#1B1A1D;--cream:#F1F0F4;--mut:#625F69;--vivid:#8A6CF2;--sans:'Instrument Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#F1F0F4;color:var(--ink);font-family:Marcellus,serif;font-weight:400;text-transform:uppercase;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+body{cursor:none}a,button,input{cursor:none}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0}
+#spacer{width:1px}
+
+/* stage */
+.stage{position:fixed;left:50%;top:50%;width:1440px;height:900px;margin:-450px 0 0 -720px;transform:scale(var(--s));pointer-events:none}
+.stage>*{position:absolute}
+.sc{position:absolute;left:0;top:0;width:1440px;height:900px;display:none}.sc.on{display:block}
+.sc div,.sc img,.sc canvas,.sc a,.sc svg,.sc i,.sc input{position:absolute}
+.sc .f,.sc .f *{position:static}
+.sc span,.sc b,.sc em{position:static}
+.full{left:var(--vx);top:var(--vy);width:var(--vw);height:var(--vh)}
+.hov,.sc a,.sc button,.sc input{pointer-events:auto}
+img{display:block;user-select:none;-webkit-user-drag:none}
+#bg{z-index:0;background:#F1F0F4}
+#gl{z-index:5;pointer-events:none;display:block}
+
+/* type: four heading sizes only, in Marcellus capitals, one weight: display 88, heading 40, sub-heading 26, title 18.
+   Labels in capitals are Instrument Sans Medium at 12 (14 only for the step names and the key caps), tracked open;
+   body copy is sentence case, small and compact (.B 14 / 1.32) */
+.D{font-size:88px;line-height:.95;letter-spacing:-.018em;white-space:nowrap}
+.H{font-size:40px;line-height:1.02;letter-spacing:-.012em;white-space:nowrap}
+.M{font-size:26px;line-height:1.08;letter-spacing:-.008em}
+.T{font-size:18px;line-height:1.15;letter-spacing:0}
+.S{font-family:var(--sans);font-weight:500;font-size:12px;line-height:1.35;letter-spacing:.05em}
+.B{font-family:var(--sans);font-weight:500;font-size:14px;line-height:1.32;letter-spacing:-.005em;text-transform:none}
+.B.l{font-size:15px;line-height:1.3;letter-spacing:-.01em}
+.P{font-family:var(--sans);font-weight:500;font-size:14px;line-height:1.2;letter-spacing:.02em}
+.X{font-size:318px;line-height:.8;letter-spacing:-.03em;white-space:nowrap}
+.mk{overflow:hidden}
+.ln{display:block;will-change:transform}
+
+/* navbar: menu, shop, rooms left; the door mark and a spaced wordmark centred; visit, search and a lilac bag count right */
+.nv{left:32px;width:1376px;top:calc(var(--vy) + 22px);height:32px;display:flex;align-items:center;justify-content:space-between;font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.06em;z-index:20;color:var(--ink);transition:color .45s}
+.nv .l,.nv .r{display:flex;gap:26px;align-items:center;width:460px}.nv .r{justify-content:flex-end}
+.nv a{pointer-events:auto;display:flex;align-items:center;gap:14px}
+.nv .c{position:absolute;left:50%;top:5px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:.6em;font-family:Marcellus,serif;font-size:22px;letter-spacing:.3em;padding-left:.3em;transition:color .5s}
+.nv .c .lm{display:flex;align-items:flex-end;height:.7em}.nv .c .lt{display:block;line-height:.7}
+.nv .c.vivid{color:var(--vivid)}
+.nv .mn{display:flex;flex-direction:column;gap:5px}.nv .mn i{display:block;width:20px;height:1px;background:currentColor}
+.nv .bag{gap:8px}.nv .bag b{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--lil);color:#1B1A1D;font-weight:600;font-size:12px;letter-spacing:0}
+.nv.lt,.nv .l.lt,.nv .r.lt{color:#F1F0F4}.nv .l,.nv .r{transition:color .35s}
+.nv a{transition:color .35s}.nv a.onph{color:#F1F0F4}
+/* rooms E: the row's words each in a mask, so a new name rolls up into place; the count in a soft pill; the liquid canvas over a card */
+.rrw{white-space:nowrap}.wp{display:inline-block;overflow:hidden;vertical-align:top}.wp>span{display:inline-block}
+.rpill{display:inline-flex!important;align-items:center;height:24px;padding:0 11px;border-radius:12px;background:#E3E0E8;color:var(--ink)}
+.rc canvas.flu{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+/* rooms D: the side strips sit back under a pale veil, which lifts under the pointer */
+.rs .rsv{left:0;top:0;width:100%;height:100%;background:#F1F0F4;opacity:.42;transition:opacity .6s cubic-bezier(.16,1,.3,1)}.rs:hover .rsv{opacity:0}
+
+/* buttons (H1 · split ink, 2026-12-17): the label in the body sans, lowercase, in a rounded pill, beside a round Lucide plus;
+   42 px tall (52 until the user asked for 20 % less). On hover the pill deepens, the circle nudges out and the plus turns a quarter. Ink on light grounds; cream (.cr,
+   the hero's .lil, the night panel) on dark ones; .sec is the quiet secondary: the hairline pill alone, so two plus circles never sit side by side */
+.btn{display:flex;align-items:center;gap:4px;height:42px;background:none;color:var(--ink);white-space:nowrap;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1;letter-spacing:-.005em;text-transform:lowercase}
+.sc .f .btn{position:relative}
+.btn .bp{flex:1 1 auto;height:42px;display:flex!important;align-items:center;justify-content:center;padding:0 22px;border-radius:999px;background:var(--ink);color:#F1F0F4;transition:background .5s cubic-bezier(.16,1,.3,1),color .45s cubic-bezier(.16,1,.3,1),box-shadow .45s cubic-bezier(.16,1,.3,1)}
+.btn .tx{display:block}
+.btn .bi{flex:none;width:42px;height:42px;border-radius:50%;display:flex!important;align-items:center;justify-content:center;background:var(--ink);color:#F1F0F4;transition:transform .6s cubic-bezier(.16,1,.3,1),background .5s cubic-bezier(.16,1,.3,1)}
+.btn .bi svg{position:static!important;display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.btn:hover .bp{background:#2A282E}
+.btn:hover .bi{transform:translateX(4px)}
+.btn:hover .bi svg{transform:rotate(90deg)}
+.btn.cr .bp,.btn.cr .bi,.btn.lil .bp,.btn.lil .bi,.mk-c #mpanel .btn .bp,.mk-c #mpanel .btn .bi{background:#F1F0F4;color:var(--ink)}
+.btn.cr:hover .bp,.btn.lil:hover .bp,.mk-c #mpanel .btn:hover .bp{background:#FFFFFF}
+.btn.sec .bp{background:none;box-shadow:inset 0 0 0 1px rgba(27,26,29,.3);color:var(--ink)}
+.btn.sec .bi{display:none!important}
+.btn.sec:hover .bp{background:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);color:#F1F0F4}
+.cap{display:flex;gap:6px;perspective:300px}/* the hero keys (B · Iris gradient): lilac at the top blending down into iris, white letter */
+.cap i{display:block;width:32px;height:32px;border-radius:6px;background:linear-gradient(180deg,#A69DB8 0%,#867C9A 55%,#6D6581 100%);color:#FFFFFF;font-style:normal;font-size:14px;line-height:33px;text-align:center}
+.shp{display:inline-block;position:relative!important;vertical-align:-1px;margin:0 .16em;transform-origin:50% 100%}.shp svg{display:block;position:static!important}
+/* a studio sweep: a soft pool of light behind the piece, the floor falling away darker, never a hard horizon; static grain */
+.studio{background:radial-gradient(58% 46% at 50% 44%,#FAF9FC 0%,#F0EEF3 38%,rgba(232,229,237,0) 72%),radial-gradient(120% 70% at 50% 100%,#D3CFDA 0%,rgba(211,207,218,0) 70%),linear-gradient(180deg,#E3E0E8 0%,#ECEAF0 45%,#E4E1E9 100%)}
+.grain-in{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:.5;mix-blend-mode:soft-light;background-size:160px 160px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.swt{display:flex;gap:7px}.swt i{position:static!important;width:14px;height:14px;border-radius:50%;display:block;pointer-events:auto;transition:outline-color .3s}.swt i.on{outline:1px solid var(--ink);outline-offset:2px}
+.plus{width:44px;height:44px;border-radius:50%;background:#F8F7F9;display:flex;align-items:center;justify-content:center;color:var(--ink);transition:transform .5s cubic-bezier(.2,.8,.2,1)}.plus svg{position:static!important;display:block}
+.plus.on{transform:rotate(45deg)}
+.tab{transition:color .35s}
+/* the buy box: options as quiet rows, each a label, its chosen name and three swatches, between hairlines */
+.bxr{height:1px;background:#E6E4EA}
+.bxv{color:var(--ink)}
+/* the buy box's rows: a tiny grey label, the chosen finish in Marcellus, the swatches; all three centred on the row */
+.mrow{display:flex;align-items:center}.mrow .ml{width:64px;font-family:var(--sans);font-weight:500;font-size:11px;line-height:1;letter-spacing:.12em;color:#8C8993}
+.mrow .mv{font-size:18px;line-height:1;letter-spacing:.02em;color:var(--ink)}.mrow .bxo{margin-left:auto;display:flex;align-items:center;gap:10px}
+#mpanel .chip{width:auto;gap:0}#mpanel .chip span{display:none}#mpanel .chip i{width:22px;height:22px;outline-offset:3px}
+.chip{display:flex;flex-direction:column;align-items:center;gap:9px;width:78px;pointer-events:auto}.chip i{display:block;width:30px;height:30px;border-radius:50%;outline:1px solid transparent;outline-offset:4px;transition:outline-color .3s}.chip.on i{outline-color:var(--lild)}.chip span{color:var(--mut);transition:color .3s}.chip.on span{color:var(--ink)}
+
+/* still grain: never animated */
+#grain{z-index:30;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.2 -.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* film grain for the close: two still layers, each blended straight onto the page (a parent with opacity would isolate the blend) */
+.film{pointer-events:none;opacity:0;background-size:180px 180px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.6 -.3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#film1{z-index:31;mix-blend-mode:soft-light}#film2{z-index:32;mix-blend-mode:screen}
+
+/* loader: the wordmark comes from soft to sharp (Soft Space) */
+#load{z-index:50;background:#F1F0F4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+#load .lw{position:static;display:flex;align-items:flex-end;gap:.6em;font-size:56px;letter-spacing:.3em;padding-left:.3em;color:var(--ink);filter:blur(16px);opacity:.3}
+#load .lw .lm{display:flex;align-items:flex-end;height:.7em}#load .lw .lt{display:block;line-height:.7}#load .lw svg{display:block}#load .lp{position:static;color:var(--mut)}
+
+/* cursor: a small ring; over a chair it becomes Noho's white circle with arrows */
+#cur{position:fixed;left:0;top:0;z-index:100;pointer-events:none;opacity:0;transition:opacity .3s}
+#cur.on{opacity:1}
+#cur i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--ink);background:rgba(241,240,244,.55);transition:all .45s cubic-bezier(.2,.8,.2,1)}
+#cur.big i{left:-14px;top:-14px;width:28px;height:28px;background:rgba(166,157,184,.35)}
+#cur.lt i{border-color:#F1F0F4;background:rgba(241,240,244,.18)}
+#cur b{position:absolute;top:-14px;font:300 22px/28px system-ui,sans-serif;color:var(--ink);opacity:0;transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+#cur b:nth-of-type(1){left:-30px}#cur b:nth-of-type(2){left:18px}
+#cur.drag i{left:-60px;top:-60px;width:120px;height:120px;border-color:transparent;background:#F1F0F4}
+#cur.drag b{opacity:1}#cur.drag.down b:nth-of-type(1){transform:translateX(-5px)}#cur.drag.down b:nth-of-type(2){transform:translateX(5px)}
+
+/* the making's step bar: a drafting ruler, each step its number and its name, no pictures */
+.mxs{transition:opacity .45s}
+.mxs .mxn{position:absolute;left:0;top:14px;font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.05em;color:var(--mut);transition:color .45s}
+.mxs .mxl{position:absolute;left:28px;top:12px;font-family:var(--sans);font-weight:500;font-size:14px;letter-spacing:.06em;color:var(--mut);transition:color .45s}
+.mxs.done .mxl{color:var(--ink)}
+.mxs.on .mxl,.mxs.on .mxn{color:var(--ink)}
+.mxr{height:7px;background:linear-gradient(#D3D0D9,#D3D0D9) 0 0/100% 1px no-repeat,repeating-linear-gradient(90deg,#CBC7D2 0 1px,transparent 1px 12px) 0 1px/100% 4px no-repeat}
+
+/* the chair cards' finish and buttons */
+.swt.big{align-items:center;gap:10px}.swt.big i{width:20px;height:20px}.swt .fin{position:static!important;margin-left:8px;font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.05em;color:var(--mut);text-transform:uppercase}
+
+/* lived in: the finish circles */
+.lsw i{position:static!important;border-radius:50%}.lsw span{position:static!important}
+
+/* the chair cards' arrival: rings running out from the glow, like a ripple on still water (still, never grained) */
+.cring{pointer-events:none;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,0) 0,rgba(255,255,255,.07) 30px,rgba(255,255,255,.16) 60px,rgba(255,255,255,.07) 90px,rgba(255,255,255,0) 120px);-webkit-mask-image:radial-gradient(circle,transparent 14%,#000 30%,rgba(0,0,0,.55) 50%,transparent 70%);mask-image:radial-gradient(circle,transparent 14%,#000 30%,rgba(0,0,0,.55) 50%,transparent 70%)}
+.swt .fin{color:var(--mut)!important}
+
+/* chairs that stay: three proof tiles, depth from a soft gradient and still grain; a figure, its title and line, and a
+   small sample of the thing itself (a polished disc, a woven swatch, a stamped seal) */
+.n3t{background:linear-gradient(160deg,#ECEAF0 0%,#E3E0E8 55%,#D9D5DF 100%);overflow:hidden}
+.n3t .grain-in{opacity:.35}
+
+/* the eyebrow: a hairline capsule with an iris dot, the section's name and its number, quieter, after it */
+/* section eyebrow (C · Frosted, no number): white fading from full at the top to half at the foot, edged with a white
+   hairline like frosted glass on the page; an iris ring as the marker */
+.eb{display:inline-flex!important;align-items:center;gap:9px;height:28px;padding:0 14px 0 11px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.45));border:1px solid rgba(255,255,255,.95);color:var(--ink);white-space:nowrap}
+.eb i{position:static!important;display:block;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--lild);box-sizing:border-box}
+
+/* the space: the opening field (after gufram.it). #spIn is the window in its own pixels (fit() undoes the stage's scale), so
+   the field keeps the same perspective on every screen; each .pn is one layer, a window-wide 4 x 3 grid with one piece */
+#spIn{left:0;top:0;transform-origin:0 0}
+#spaceW .flow{left:50%;top:50%;width:100%;max-width:1024px;height:80%;transform:translate(-50%,-50%);perspective:1000px;transform-style:preserve-3d}
+#spaceW .pn{left:50%;top:50%;width:var(--pw,100vw);height:calc(var(--pw,100vw) * .75);display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);will-change:transform,opacity;backface-visibility:hidden}
+#spaceW .cd{position:relative}
+#spaceW .cd img{left:50%;top:50%;height:auto;transform:translate(-50%,-50%)}
+#spaceW .cd.a1{grid-area:1/1}#spaceW .cd.a2{grid-area:1/2}#spaceW .cd.a3{grid-area:1/3}#spaceW .cd.a4{grid-area:1/4}
+#spaceW .cd.b1{grid-area:2/1}#spaceW .cd.b2{grid-area:2/2}#spaceW .cd.b3{grid-area:2/3}#spaceW .cd.b4{grid-area:2/4}
+#spaceW .cd.c1{grid-area:3/1}#spaceW .cd.c2{grid-area:3/2}#spaceW .cd.c3{grid-area:3/3}#spaceW .cd.c4{grid-area:3/4}
+@media (max-width:767px){
+  #spaceW .flow{height:60%}
+  #spaceW .pn{height:calc(var(--pw,100vw) * 1.5);grid-template-columns:repeat(2,1fr)}
+  #spaceW .cd.a1{grid-area:3/2}#spaceW .cd.a2{grid-area:2/2}#spaceW .cd.a3{grid-area:3/1}#spaceW .cd.a4{grid-area:1/2}
+  #spaceW .cd.b1{grid-area:1/1}#spaceW .cd.b2{grid-area:1/2}#spaceW .cd.b3{grid-area:2/1}#spaceW .cd.b4{grid-area:1/1}
+  #spaceW .cd.c1{grid-area:3/1}#spaceW .cd.c2{grid-area:2/2}#spaceW .cd.c3{grid-area:2/1}#spaceW .cd.c4{grid-area:3/2}
+}
+/* the name tag beside the pointer over a piece of the space: the name sits on a hairline, the line draws, the boxes slide out */
+.tag{position:fixed;left:0;top:0;z-index:30;pointer-events:none;display:none}
+@media (hover:hover){.tag{display:block}}
+.tag .ul{position:absolute;left:24px;top:24px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:0 0;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.tag .tt,.tag .ts{position:absolute;left:24px;overflow:hidden;white-space:nowrap}
+.tag .tt{bottom:calc(100% - 25px)}.tag .ts{top:24px}
+.tag .tt>div,.tag .ts>div{background:#fff;border:1px solid var(--ink);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.tag .tt>div{padding:7px 10px 5px;font-size:18px;line-height:1.05;transform:translateY(110%)}
+.tag .ts>div{padding:5px 10px 6px;font:500 12px/1.25 var(--sans);text-transform:none;transform:translateY(-110%)}
+.tag.r .ul{left:auto;right:24px;transform-origin:100% 0}.tag.r .tt,.tag.r .ts{left:auto;right:24px}
+.tag.on .ul{transform:scaleX(1)}.tag.on .tt>div,.tag.on .ts>div{transform:none}
+/* making: glass variants (?mk=a|b|c) — depth from gradients and static grain only */
+.mkst-a{background:radial-gradient(ellipse 1000px 700px at 2160px 1370px,#FDFCFE 0%,#F6F4F9 34%,#EAE6F0 66%,#DEDAE6 100%)}
+#mkStage.mkst-c{overflow:hidden}
+.mkst-c .mkc-iris{left:-440px;top:-1248px;width:5200px;height:5200px;border-radius:50%;transform:scale(.0027);background:radial-gradient(circle closest-side,rgba(214,206,236,0) 99.55%,rgba(214,206,236,.55) 99.8%,rgba(214,206,236,0) 100%),radial-gradient(ellipse 1040px 760px at 2600px 2620px,#1B191F 0%,#141217 42%,#0E0C10 76%,#0C0A0E 100%)}
+.mkst-c > .grain-in{opacity:0}
+.mkst-c .mkc-cv{left:calc(1440px + var(--vx));top:calc(900px + var(--vy));width:var(--vw);height:var(--vh);opacity:0}
+.mkst-c .mkc-edge{left:0;bottom:0;width:100%;height:1px;background:rgba(214,206,236,.55)}
+#mkCap .mkc-clip,#mkCap .mkc-glass{left:0;top:0;width:100%;height:100%;border-radius:32px;overflow:hidden}
+#mkTrail{left:34px;top:0;width:790px;height:100%;transform-origin:0 0;transform:scaleX(0)}
+#mkHead{left:-31px;top:-17px;width:130px;height:130px;border-radius:50%}
+.mkc-glass{backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5)}
+.mkc-glass::before,.mkb-sheet::before,#mkLens::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.mkc-glass::after{content:'';position:absolute;left:20px;right:20px;top:1px;height:48%;border-radius:31px 31px 60% 60%/31px 31px 100% 100%}
+.mkc-glass .grain-in{opacity:.3}
+.mk-a .mkc-glass{background:linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.3) 50%,rgba(228,223,238,.46) 100%)}
+.mk-a .mkc-glass::before{background:linear-gradient(172deg,#fff 0%,rgba(255,255,255,.3) 36%,rgba(140,130,168,.42) 80%,rgba(255,255,255,.9) 100%)}
+.mk-a .mkc-glass::after{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,0))}
+.mk-a #mkTrail{background:linear-gradient(90deg,rgba(186,176,214,0) 0%,rgba(172,160,208,.5) 100%)}
+.mk-a #mkHead{background:radial-gradient(closest-side,rgba(146,132,196,.85),rgba(146,132,196,.32) 50%,rgba(146,132,196,0))}
+#mkLens{left:34px;top:11px;width:112px;height:30px;border-radius:15px;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.62) 55%,rgba(236,232,243,.9))}
+#mkLens::before{background:linear-gradient(176deg,#fff 0%,rgba(150,140,176,.5) 72%,#fff 100%)}
+.mk-a .mxr,.mk-c .mxr{top:40px!important;height:4px!important;border-radius:2px}
+.mk-a .mxr{background:linear-gradient(180deg,rgba(96,88,118,.34),rgba(255,255,255,.95))}
+.mk-a #mxf,.mk-c #mxf{top:32px!important;height:4px!important;border-radius:2px}
+.mk-a #mxf,.mk-b #mxf{background:linear-gradient(180deg,#E6E0F0 0%,#A69DB8 50%,#6D6581 100%)!important}
+.mk-a #mxc,.mk-b #mxc,.mk-c #mxc{width:14px!important;height:14px!important;left:-7px!important;top:27px!important}
+.mk-a #mxc,.mk-b #mxc{background:radial-gradient(circle at 36% 30%,#fff 0 12%,rgba(255,255,255,0) 36%),radial-gradient(circle at 50% 62%,#A097B6 0%,#6D6581 55%,#4B4459 100%)!important}
+.mk-b .mxr{top:40px!important;height:9px!important;background:linear-gradient(180deg,rgba(96,88,118,.3),rgba(255,255,255,.95)) 0 0/100% 3px no-repeat,repeating-linear-gradient(90deg,rgba(150,142,170,.5) 0 1px,transparent 1px 12px) 0 5px/100% 4px no-repeat}
+.mk-b #mxf{top:40px!important;height:3px!important;border-radius:2px}
+.mk-b #mxc{top:34.5px!important}
+.mkb-blob{border-radius:50%}
+.mkb-blob.b1{left:140px;top:90px;width:620px;height:500px;background:radial-gradient(closest-side,rgba(184,172,222,.9),rgba(184,172,222,.34) 55%,rgba(184,172,222,0))}
+.mkb-blob.b2{left:840px;top:420px;width:580px;height:460px;background:radial-gradient(closest-side,rgba(238,204,221,.95),rgba(238,204,221,.34) 55%,rgba(238,204,221,0))}
+.mkb-sheet{left:262px;top:156px;width:916px;height:584px;border-radius:40px;overflow:hidden;background:linear-gradient(165deg,rgba(255,255,255,.68) 0%,rgba(255,255,255,.36) 46%,rgba(248,246,251,.52) 100%);backdrop-filter:blur(38px) saturate(1.6);-webkit-backdrop-filter:blur(38px) saturate(1.6)}
+.mkb-sheet::before{background:linear-gradient(160deg,#fff 0%,rgba(255,255,255,.25) 34%,rgba(150,140,176,.38) 72%,rgba(255,255,255,.9) 100%)}
+.mkb-sheet::after{content:'';position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,0) 74%,rgba(255,255,255,.2) 100%)}
+.mkb-sheet .grain-in{opacity:.35}
+.mk-b #mL{left:300px!important;top:700px!important}
+.mk-b #mR{left:742px!important;top:700px!important}
+.mk-c .mkc-glass{background:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 55%,rgba(200,190,235,.09) 100%)}
+.mk-c .mkc-glass::before{background:linear-gradient(172deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.08) 40%,rgba(200,188,240,.3) 80%,rgba(255,255,255,.36) 100%)}
+.mk-c .mkc-glass::after{background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,0))}
+.mk-c #mkTrail{background:linear-gradient(90deg,rgba(150,135,210,0),rgba(160,145,225,.48))}
+.mk-c #mkHead{background:radial-gradient(closest-side,rgba(200,186,252,.9),rgba(170,155,235,.32) 50%,rgba(170,155,235,0))}
+.mk-c .mxr{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(255,255,255,.16))}
+.mk-c #mxf{background:linear-gradient(180deg,#fff 0%,#CFC4F0 45%,#9284C4 100%)!important}
+.mk-c #mxc{background:radial-gradient(circle at 36% 30%,#fff 0 16%,rgba(255,255,255,0) 40%),radial-gradient(circle at 50% 60%,#EEE8FB 0%,#B8AAE2 55%,#7F71AE 100%)!important}
+.mk-c .mxs .mxl,.mk-c .mxs .mxn{color:#8F8B9B}
+.mk-c .mxs.on .mxl,.mk-c .mxs.on .mxn,.mk-c .mxs.done .mxl{color:#F1F0F4}
+.mk-c #mst .ln{color:#ECEAF2}
+.mk-c #mcap{color:#F1F0F4}
+.mk-c #mL,.mk-c #mR{color:#9C98A8!important}
+.mk-c #mdots .md{background:#DCD6EA!important}
+.mk-c .mkc-glass .grain-in{opacity:.112}
+
+/* night glass, round 3 (the default): the configurator and the how-it-was-made tiles in dark glass, like the capsule.
+   Depth from gradients, a light rim and static grain; no shadows */
+.mk-c #mpanel{background:linear-gradient(162deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.045) 42%,rgba(176,160,232,.08) 100%)!important;border-radius:22px;overflow:hidden;backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4)}
+.mk-c #mpanel::before,.mk-c .mkt::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;background:linear-gradient(168deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.07) 34%,rgba(196,182,244,.26) 78%,rgba(255,255,255,.3) 100%)}
+.mk-c #mpanel::after{content:'';position:absolute;left:0;right:0;top:0;height:150px;border-radius:22px 22px 0 0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,0))}
+.mk-c #mpanel .grain-in{opacity:.112}
+.mk-c #mpanel .S,.mk-c #mpanel .B{color:#ABA6BA!important}
+.mk-c #mpanel .H,.mk-c #mpanel .M{color:#F4F2F8!important}
+.mk-c #mpanel .S a{color:#ABA6BA!important}
+.mk-c #mpanel .bxr{background:rgba(255,255,255,.12)}
+.mk-c #mpanel .mrow .ml{color:#8F8A9E}
+.mk-c #mpanel .mrow .mv{color:#F1F0F4}
+.mk-c #mpanel .chip i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.mk-c #mpanel .chip.on i{outline-color:#CFC6EA}
+.mk-c .mkt{background:linear-gradient(160deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.035) 55%,rgba(176,160,232,.07) 100%)!important;border-radius:14px;overflow:hidden}
+.mk-c .mkt-plan img,.mk-c .mkt-line img{filter:invert(1) brightness(.96)}
+.mk-c .mkt-form img{filter:contrast(.55) brightness(1.6)}
+.mk-c #mtiles .T{color:#F1F0F4}
+.mk-c #mtiles .S{color:#ABA6BA!important}
+.mk-c #mtiles .S span{color:#77738A!important}
+.nv .c.onph{color:#F1F0F4}
+/* the making's photo chains (form and finish): the cards are drawn in WebGL; these boxes are only where the pointer finds them */
+#mchain{pointer-events:none}
+#mchain .mcc{pointer-events:auto;opacity:0}
+/* the step bar, compact since the chains came in */
+#mkCap .mkc-clip,#mkCap .mkc-glass{border-radius:25px}
+.mkc-glass::after{display:none}
+#mkHead{left:-26px;top:-14px;width:100px;height:100px}
+.mxs .mxn{top:10px;font-size:11px}
+.mxs .mxl{left:24px;top:8px;font-size:13px}
+.mk-a .mxr,.mk-c .mxr{top:32px!important}
+/* the step's note: one quiet line under the caption, where the side chips were */
+.mk-a #mL,.mk-c #mL{display:none}
+.mk-a #mR,.mk-c #mR{left:0!important;width:1440px!important;top:852px!important;text-align:center!important}
+.mk-c #mR{color:#A9A5B5!important}
+/* on the pool of light (form and finish) the caption and its note go dark, as the close's line does */
+.mk-c #mcap,.mk-c #mR{transition:color .6s}
+.mk-c #mcap.onpool{color:#1D1C21}
+.mk-c #mR.onpool{color:#2E2C33!important}
+/* yours (2026-12-17): the frame and silk values small, as quiet as their labels */
+.mrow .mv{font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.06em}
+#mpanel .chip i{width:20px;height:20px}
+
+/* the step trail (2026-12-17): grows by width, never by scaleX, so its end keeps a fixed soft fall-off that dies away under the
+   knob's glow instead of stopping on a hard edge of colour */
+#mkTrail{transform:none}
+.mk-a #mkTrail{background:linear-gradient(90deg,rgba(186,176,214,0) 0%,rgba(172,160,208,.5) calc(100% - 46px),rgba(172,160,208,0) 100%)}
+.mk-c #mkTrail{background:linear-gradient(90deg,rgba(150,135,210,0),rgba(160,145,225,.48) calc(100% - 46px),rgba(160,145,225,0))}
